@@ -71,7 +71,15 @@ viewer.addEventListener("touchend", e => {
 // Random wallpaper from whatever is currently shown
 document.getElementById("random").addEventListener("click", () => {
   const list = visibleIndexes();
-  if (list.length) openViewer(list[Math.floor(Math.random() * list.length)]);
+  if (!list.length) return;
+  const pick = () => list[Math.floor(Math.random() * list.length)];
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { openViewer(pick()); return; }
+  // Roll: flicker through a few wallpapers, then settle on one
+  let n = 0;
+  const timer = setInterval(() => {
+    openViewer(pick());
+    if (++n >= 8) { clearInterval(timer); openViewer(pick()); }
+  }, 90);
 });
 
 document.getElementById("filters").addEventListener("click", e => {
@@ -202,5 +210,22 @@ document.querySelectorAll(".card").forEach(c => io.observe(c));
   }, { passive: true });
   addEventListener("resize", update);
   update();
+})();
+
+// Title parallax and header shrink on scroll
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const h1 = document.querySelector(".hero h1");
+  let ticking = false;
+  function onScroll() {
+    const y = scrollY;
+    document.body.classList.toggle("scrolled", y > 40);
+    if (!reduce && h1) h1.style.setProperty("--py", (y * 0.3).toFixed(1) + "px");
+    ticking = false;
+  }
+  addEventListener("scroll", () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
 })();
 
