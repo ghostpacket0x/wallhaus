@@ -233,4 +233,3 @@ fetch("wallpapers.json")
   }, { passive: true });
   onScroll();
 })();
-
