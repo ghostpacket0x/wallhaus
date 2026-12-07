@@ -245,4 +245,51 @@
     "thumb": "wallpapers/thumbs/26.jpg",
     "full": "wallpapers/26.jpg"
   }
+  {
+    "name": "Silver Edge",
+    "cats": [
+      "4K",
+       "desktop"
+    ],
+    "res": "4K · Desktop",
+    "thumb": "wallpapers/thumbs/27.jpg",
+    "full": "wallpapers/27.jpg"
+  }
+  {
+    "name": "Frost Walk",
+    "cats": [
+      "desktop"
+    ],
+    "res": "Desktop",
+    "thumb": "wallpapers/thumbs/28.jpg",
+    "full" : "wallpapers/28.jpg"
+  }
+  { 
+    "name": "Black Sheep", 
+    "cats": [
+      "desktop"
+    ],
+    "res": "Desktop",
+    "thumb": "wallpapers/thumbs/29.jpg",
+    "full": "wallpapers/29.jpg"
+  }
+  {
+    "name": "Crimson Glare",
+    "cats": [
+      "desktop" 
+    ],
+    "res": "Desktop",
+    "thumb": "wallpapers/thumbs/30.jpg",
+    "full": "wallpapers/30.jpg"
+  }
+  {
+    "name": "Shadow Knight",
+    "cats": [
+      "4K",
+       "desktop"
+    ],
+    "res": "4K · Desktop",
+    "thumb": "wallpapers/thumbs/31.jpg",
+    "full"; "wallpapers/31.jpg"
+  }
 ]
