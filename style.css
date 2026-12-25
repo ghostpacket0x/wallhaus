@@ -7,6 +7,7 @@ html, body { margin:0; background:var(--bg); color:var(--fg); max-width:100%; ov
 /* Dot network background: transparent, behind the content, never blocks clicks */
 #bg { position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
 header, main, footer { position:relative; z-index:1; }
+header { z-index:5; } /* keeps the top bar above the filters and cards */
 
 /* Top bar: fixed, shrinks once the page is scrolled */
 nav { position:fixed; top:0; left:0; right:0; z-index:5; display:flex; justify-content:space-between; align-items:center;
