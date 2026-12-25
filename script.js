@@ -8,6 +8,26 @@ let current = -1; // index into WALLPAPERS of the open wallpaper
 let rollTimer = null; // set while the Random button is rolling
 const NEW_COUNT = 5;  // how many of the latest uploads get a "New" tag
 
+// Favourites are saved in this visitor's browser only
+let favs = new Set();
+try { favs = new Set(JSON.parse(localStorage.getItem("wallhaus-favs")) || []); } catch (e) {}
+
+function saveFavs() {
+  try { localStorage.setItem("wallhaus-favs", JSON.stringify([...favs])); } catch (e) {}
+}
+
+function paintHeart(btn, on) {
+  btn.textContent = on ? "♥" : "♡";
+  btn.classList.toggle("on", on);
+  btn.setAttribute("aria-pressed", on);
+}
+
+// Shows a note when the Favourites filter has nothing in it
+function updateEmpty() {
+  const chip = document.querySelector(".chip.on");
+  document.getElementById("empty").hidden = !(chip.dataset.f === "fav" && !visibleIndexes().length);
+}
+
 function render() {
   grid.innerHTML = "";
   WALLPAPERS.forEach((w, i) => {
@@ -22,6 +42,20 @@ function render() {
     const pre = new Image();
     pre.onload = () => thumb.classList.remove("shimmer");
     pre.src = w.thumb;
+    const heart = document.createElement("button");
+    heart.type = "button";
+    heart.className = "heart";
+    heart.setAttribute("aria-label", "Favourite " + w.name);
+    paintHeart(heart, favs.has(w.full));
+    heart.addEventListener("click", e => {
+      e.stopPropagation(); // don't open the preview
+      if (!favs.delete(w.full)) favs.add(w.full);
+      saveFavs();
+      paintHeart(heart, favs.has(w.full));
+      if (document.querySelector(".chip.on").dataset.f === "fav" && !favs.has(w.full)) el.classList.add("hidden");
+      updateEmpty();
+    });
+    el.appendChild(heart);
     el.addEventListener("click", () => openViewer(i));
     grid.appendChild(el);
   });
@@ -108,16 +142,18 @@ document.getElementById("filters").addEventListener("click", e => {
   const f = chip.dataset.f;
   let n = 0;
   document.querySelectorAll(".card").forEach(card => {
-    const show = f === "all" || card.dataset.cats.split(" ").includes(f);
+    const show = f === "all" ||
+      (f === "fav" ? favs.has(WALLPAPERS[card.dataset.index].full) : card.dataset.cats.split(" ").includes(f));
     card.classList.toggle("hidden", !show);
     if (show) {
       // Re-run a small staggered pop-in on the cards that are now visible
       card.classList.remove("pop");
       void card.offsetWidth;
       card.style.animationDelay = (n++ * 30) + "ms";
-      card.classList.add("pop");
+      card.classList.add("pop", "in");
     }
   });
+  updateEmpty();
 });
 
 // Load the wallpaper list, then build the gallery and start the card reveal
