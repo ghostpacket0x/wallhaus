@@ -5,6 +5,8 @@
 const grid = document.getElementById("grid");
 const viewer = document.getElementById("viewer");
 let current = -1; // index into WALLPAPERS of the open wallpaper
+let rollTimer = null; // set while the Random button is rolling
+const NEW_COUNT = 5;  // how many of the latest uploads get a "New" tag
 
 function render() {
   grid.innerHTML = "";
@@ -14,6 +16,7 @@ function render() {
     el.dataset.index = i;
     el.dataset.cats = w.cats.join(" ");
     el.innerHTML = `<div class="thumb shimmer" style="background:url('${w.thumb}') center/cover"></div>
+      ${i < NEW_COUNT ? '<b class="new">New</b>' : ""}
       <div class="meta"><span>${w.name}</span><small>${w.res}</small></div>`;
     const thumb = el.querySelector(".thumb");
     const pre = new Image();
@@ -29,10 +32,13 @@ function visibleIndexes() {
   return [...document.querySelectorAll(".card:not(.hidden)")].map(c => Number(c.dataset.index));
 }
 
-function openViewer(i) {
+// preview = true shows only the small thumbnail (used while rolling)
+function openViewer(i, preview) {
   current = i;
   const w = WALLPAPERS[i];
-  viewer.style.background = `#000 url('${w.full}') center/contain no-repeat`;
+  // the thumbnail sits underneath and shows until the full image has loaded
+  const thumbLayer = `#000 url('${w.thumb}') center/contain no-repeat`;
+  viewer.style.background = preview ? thumbLayer : `url('${w.full}') center/contain no-repeat, ${thumbLayer}`;
   document.getElementById("caption").textContent = `${w.name} · ${w.res}`;
   const dl = document.getElementById("download");
   dl.href = w.full;
@@ -40,7 +46,18 @@ function openViewer(i) {
   viewer.classList.add("open");
 }
 
+function stopRoll() {
+  clearInterval(rollTimer);
+  rollTimer = null;
+}
+
+function closeViewer() {
+  stopRoll();
+  viewer.classList.remove("open");
+}
+
 function step(dir) {
+  stopRoll();
   const list = visibleIndexes();
   if (!list.length) return;
   const pos = list.indexOf(current);
@@ -48,12 +65,12 @@ function step(dir) {
   openViewer(next);
 }
 
-document.getElementById("close").onclick = () => viewer.classList.remove("open");
+document.getElementById("close").onclick = closeViewer;
 document.getElementById("prev").onclick = () => step(-1);
 document.getElementById("next").onclick = () => step(1);
 document.addEventListener("keydown", e => {
   if (!viewer.classList.contains("open")) return;
-  if (e.key === "Escape") viewer.classList.remove("open");
+  if (e.key === "Escape") closeViewer();
   if (e.key === "ArrowLeft") step(-1);
   if (e.key === "ArrowRight") step(1);
 });
@@ -74,11 +91,13 @@ document.getElementById("random").addEventListener("click", () => {
   if (!list.length) return;
   const pick = () => list[Math.floor(Math.random() * list.length)];
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { openViewer(pick()); return; }
-  // Roll: flicker through a few wallpapers, then settle on one
+  // Roll: flicker through a few thumbnails, then load one full image
+  stopRoll();
   let n = 0;
-  const timer = setInterval(() => {
+  rollTimer = setInterval(() => {
+    if (++n < 8) { openViewer(pick(), true); return; }
+    stopRoll();
     openViewer(pick());
-    if (++n >= 8) { clearInterval(timer); openViewer(pick()); }
   }, 90);
 });
 
@@ -105,7 +124,7 @@ document.getElementById("filters").addEventListener("click", e => {
 fetch("wallpapers.json")
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(data => {
-    WALLPAPERS = data;
+    WALLPAPERS = data.reverse(); // newest first: the last entry in the file is the latest
     render();
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => {
