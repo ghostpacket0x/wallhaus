@@ -54,6 +54,8 @@ nav a:hover { color:var(--fg); }
   background:linear-gradient(115deg, transparent 35%, rgba(255,255,255,.18) 50%, transparent 65%);
   transform:translateX(-120%); transition:transform .8s ease; }
 .card:hover::after { transform:translateX(120%); }
+.new { position:absolute; top:10px; left:10px; z-index:1; padding:3px 9px; border-radius:999px;
+  background:#eef0f4; color:#0b0d12; font-size:12px; }
 .thumb { position:relative; overflow:hidden; aspect-ratio:16/10; background-color:#111; transition:transform .6s ease; }
 .card:hover .thumb { transform:scale(1.04); }
 .thumb.shimmer::after { content:""; position:absolute; inset:0;
