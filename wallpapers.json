@@ -289,5 +289,51 @@
     "res": "Desktop",
     "thumb": "wallpapers/thumbs/31.jpg",
     "full": "wallpapers/31.jpg"
+  },
+  {
+    "name": "Last Stand",
+    "cats": [
+      "4k",
+      "desktop"
+    ],
+    "res": "4K · Desktop",
+    "thumb": "wallpapers/thumbs/32.jpg",
+    "full": "wallpapers/32.jpg"
+  },
+  {
+    "name": "White Ronin",
+    "cats": [
+      "desktop"
+    ],
+    "res": "Desktop",
+    "thumb": "wallpapers/thumbs/33.jpg",
+    "full": "wallpapers/33.jpg"
+  },
+  {
+    "name": "Ink Split",
+    "cats": [
+      "desktop"
+    ],
+    "res": "Desktop",
+    "thumb": "wallpapers/thumbs/34.jpg",
+    "full": "wallpapers/34.jpg"
+  },
+  {
+    "name": "Stack Trace",
+    "cats": [
+      "desktop"
+    ],
+    "res": "Desktop",
+    "thumb": "wallpapers/thumbs/35.jpg",
+    "full": "wallpapers/35.jpg"
+  },
+  {
+    "name": "Silent Vigil",
+    "cats": [
+      "desktop"
+    ],
+    "res": "Desktop",
+    "thumb": "wallpapers/thumbs/36.jpg",
+    "full": "wallpapers/36.jpg"
   }
 ]
